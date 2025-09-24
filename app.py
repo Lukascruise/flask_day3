@@ -26,6 +26,11 @@ api = Api(app)
 posts_blp = create_posts_blueprint(mysql)
 api.register_blueprint(posts_blp)
 
+from flask import render_template
+
+@app.route('/')
+def index():
+    return render_template('posts.html')
 
 if __name__ == "__main__":
     app.run(debug=True)
